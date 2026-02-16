@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorio: Reconocimiento + Nmap + HTTrack (FE)</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+
+<body class="bg-light">
+
+  <!-- Header -->
+  <header class="py-4 bg-white border-bottom">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+        <div>
+          <h1 class="h3 mb-1 text-primary">Laboratorio: Reconocimiento + Nmap + HTTrack</h1>
+          <p class="mb-0 small-muted">
+            Sitio estático para publicar en Netlify. Enfoque educativo: conceptos, buenas prácticas y ejemplos.
+          </p>
+        </div>
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-primary" href="#nmap">Ir a Nmap</a>
+          <a class="btn btn-primary" href="#httrack">Ir a HTTrack</a>
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <span class="badge rounded-pill badge-soft me-2">Footprinting</span>
+        <span class="badge rounded-pill badge-soft me-2">Reconocimiento pasivo</span>
+        <span class="badge rounded-pill badge-soft me-2">Reconocimiento activo</span>
+        <span class="badge rounded-pill badge-soft me-2">Nmap</span>
+        <span class="badge rounded-pill badge-soft">Clonado FE con HTTrack</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container my-4">
+
+    <!-- Aviso ético -->
+    <div class="alert alert-warning border-0 shadow-sm" role="alert">
+      <strong>Uso responsable:</strong> este contenido es académico. El reconocimiento y las pruebas solo deben realizarse
+      con <strong>autorización explícita</strong> y en entornos de laboratorio.
+    </div>
+
+    <!-- Conceptos -->
+    <section class="mb-4">
+      <div class="row g-3">
+
+        <div class="col-12 col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h2 class="h5">¿Qué es reconocimiento o <em>footprinting</em>?</h2>
+              <p class="mb-2">
+                Es la fase inicial en la que se recopila información de un objetivo para comprender su superficie
+                de exposición: tecnología, dominios, servicios visibles, metadatos públicos y pistas que ayuden a
+                modelar riesgos.
+              </p>
+              <ul class="mb-0">
+                <li>Objetivo: entender <strong>qué existe</strong> y <strong>cómo se relaciona</strong>.</li>
+                <li>Resultado: un mapa inicial para priorizar análisis y pruebas.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-3">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h2 class="h6">Reconocimiento pasivo</h2>
+              <p class="mb-0">
+                Recolección de información sin interactuar directamente con el sistema objetivo
+                (principalmente fuentes públicas).
+              </p>
+              <hr>
+              <div class="small-muted">Ejemplos:</div>
+              <ul class="mb-0">
+                <li>Documentación pública</li>
+                <li>DNS y registros visibles</li>
+                <li>Metadatos expuestos</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-3">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h2 class="h6">Reconocimiento activo</h2>
+              <p class="mb-0">
+                Implica interacción con el objetivo (consultas/escaneos) para validar servicios, puertos,
+                respuesta de red y huellas técnicas.
+              </p>
+              <hr>
+              <div class="small-muted">Ejemplos:</div>
+              <ul class="mb-0">
+                <li>Descubrimiento de hosts</li>
+                <li>Enumeración de puertos</li>
+                <li>Detección de servicios</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Herramientas -->
+    <section class="mb-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Herramientas y distros para reconocimiento (enfoque educativo)</h2>
+
+          <div class="row g-3">
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="border rounded-4 p-3 bg-white h-100">
+                <h3 class="h6 mb-1">BackBox</h3>
+                <p class="mb-0 small-muted">
+                  Distro orientada a seguridad y pruebas; útil en laboratorios para auditoría y análisis de red.
+                </p>
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="border rounded-4 p-3 bg-white h-100">
+                <h3 class="h6 mb-1">Parrot Security</h3>
+                <p class="mb-0 small-muted">
+                  Sistema para seguridad y forense, con herramientas para análisis, privacidad y pentesting controlado.
+                </p>
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="border rounded-4 p-3 bg-white h-100">
+                <h3 class="h6 mb-1">Wifislax</h3>
+                <p class="mb-0 small-muted">
+                  Centrado en auditoría inalámbrica y redes. Recomendado solo en entornos autorizados.
+                </p>
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="border rounded-4 p-3 bg-white h-100">
+                <h3 class="h6 mb-1">Samurai WTF</h3>
+                <p class="mb-0 small-muted">
+                  Enfocada históricamente en pruebas de aplicaciones web (colecciones de herramientas).
+                </p>
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="border rounded-4 p-3 bg-white h-100">
+                <h3 class="h6 mb-1">Knoppix</h3>
+                <p class="mb-0 small-muted">
+                  Distro “live” generalista, útil para rescate, diagnósticos y entornos temporales.
+                </p>
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="border rounded-4 p-3 bg-white h-100">
+                <h3 class="h6 mb-1">Idea clave</h3>
+                <p class="mb-0 small-muted">
+                  La herramienta no define la ética: <strong>la autorización</strong> y el <strong>alcance</strong> sí.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Nmap -->
+    <section id="nmap" class="mb-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+            <h2 class="h5 mb-0">Nmap: ¿para qué sirve en reconocimiento?</h2>
+            <span class="badge text-bg-primary">Reconocimiento activo (controlado)</span>
+          </div>
+
+          <p class="mt-3 mb-3">
+            Nmap es una herramienta para descubrir hosts, identificar puertos abiertos y obtener señales sobre servicios
+            expuestos. En un laboratorio, ayuda a <strong>validar hipótesis</strong> del reconocimiento y a construir inventarios
+            de servicios para análisis posterior.
+          </p>
+
+          <div class="row g-3">
+            <div class="col-12 col-lg-6">
+              <div class="border rounded-4 p-3 bg-white h-100">
+                <h3 class="h6">Ejemplos (uso general en laboratorio)</h3>
+                <div class="codebox mt-2"><code>
+# Descubrir si un host responde (laboratorio)
+nmap -sn 192.168.1.0/24
+
+# Ver puertos comunes (laboratorio)
+nmap 192.168.1.10
+
+# Enumeración más detallada (servicios) en un entorno permitido
+nmap -sV 192.168.1.10
+                </code></div>
+                <p class="mt-2 mb-0 small-muted">
+                  Nota: El nivel de detalle y agresividad debe ajustarse al permiso y al impacto esperado.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <div class="border rounded-4 p-3 bg-white h-100">
+                <h3 class="h6">Qué interpreta un analista</h3>
+                <ul class="mb-0">
+                  <li><strong>Puertos abiertos:</strong> posibles servicios expuestos.</li>
+                  <li><strong>Versiones:</strong> pistas para evaluar obsolescencia o configuración.</li>
+                  <li><strong>Superficie:</strong> qué debe monitorearse, endurecerse o auditarse.</li>
+                </ul>
+                <hr>
+                <p class="mb-0 small-muted">
+                  En Blue Team, estos hallazgos se traducen en controles: hardening, segmentación, reglas de firewall,
+                  monitoreo y gestión de vulnerabilidades.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HTTrack -->
+    <section id="httrack" class="mb-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+            <h2 class="h5 mb-0">HTTrack: clonado de websites (alcance limitado FE)</h2>
+            <span class="badge text-bg-success">Solo Front-End y archivos públicos</span>
+          </div>
+
+          <p class="mt-3 mb-2">
+            HTTrack descarga recursos accesibles públicamente (HTML, CSS, JS, imágenes y archivos enlazados),
+            lo cual sirve para pruebas de <strong>disponibilidad offline</strong>, análisis de estructura o
+            laboratorios de revisión de código estático.
+          </p>
+
+          <div class="alert alert-info border-0">
+            <strong>Importante:</strong> HTTrack <u>no</u> “copia” un backend: no extrae bases de datos, lógica del servidor,
+            autenticación real ni contenido protegido por permisos. Solo replica lo que el navegador podría descargar.
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-lg-6">
+              <div class="border rounded-4 p-3 bg-white h-100">
+                <h3 class="h6">Ejemplo conceptual de uso</h3>
+                <div class="codebox mt-2"><code>
+# Ejemplo educativo (sitio propio o autorizado)
+# La idea: indicar una URL y guardar el contenido FE localmente
+httrack "https://tu-sitio-de-lab.example" -O "./clon-fe"
+                </code></div>
+                <p class="mt-2 mb-0 small-muted">
+                  Usa siempre un sitio tuyo o un entorno de práctica autorizado.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <div class="border rounded-4 p-3 bg-white h-100">
+                <h3 class="h6">¿Qué se puede evaluar con el clonado FE?</h3>
+                <ul class="mb-0">
+                  <li>Estructura de rutas y recursos públicos.</li>
+                  <li>Dependencias de librerías (CDN vs local).</li>
+                  <li>Archivos expuestos por error (si existieran).</li>
+                  <li>Buenas prácticas de organización front-end.</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Botón demo -->
+    <section class="mb-5">
+      <div class="card shadow-sm">
+        <div class="card-body d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+          <div>
+            <h2 class="h6 mb-1">Demo Front-End (JS)</h2>
+            <p class="mb-0 small-muted">Botón de prueba para confirmar que el sitio funciona en Netlify.</p>
+          </div>
+          <button class="btn btn-success" onclick="saludar()">Saludar</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+<!-- ====== Botón para abrir el modal ====== -->
+<section class="mb-4">
+  <div class="card shadow-sm">
+    <div class="card-body d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+      <div>
+        <h2 class="h6 mb-1">Tabla de comandos (Laboratorio)</h2>
+        <p class="mb-0 small-muted">
+          Red, IP, conectividad, DNS, rutas, puertos y descarga FE (HTTrack). Uso educativo y autorizado.
+        </p>
+      </div>
+
+      <button class="btn btn-outline-dark"
+              data-bs-toggle="modal"
+              data-bs-target="#modalComandos">
+        Ver tabla de comandos
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Modal ====== -->
+<div class="modal fade" id="modalComandos" tabindex="-1" aria-labelledby="modalComandosLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h5 class="modal-title" id="modalComandosLabel">Comandos útiles (Reconocimiento / Diagnóstico)</h5>
+          <div class="small-muted">Enfoque: análisis de red, conectividad, inventario técnico y descarga FE.</div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="alert alert-warning border-0">
+          <strong>Regla de oro:</strong> ejecutar solo con autorización y dentro del alcance definido (laboratorio).
+        </div>
+
+        <div class="d-flex flex-column flex-lg-row gap-2 mb-3">
+          <input id="cmdFilter" class="form-control" placeholder="Filtrar por comando, propósito o capa… (ej: ping, dns, httrack)">
+          <select id="cmdCategory" class="form-select" style="max-width: 280px;">
+            <option value="ALL">Todas las categorías</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <thead class="table-dark">
+            <tr>
+                <th style="width: 12%">Categoría</th>
+                <th style="width: 12%">Comando</th>
+                <th style="width: 16%">Propósito</th>
+                <th style="width: 10%">Capa</th>
+                <th style="width: 12%">Riesgo</th>
+                <th style="width: 18%">Uso Blue Team</th>
+                <th>Ejemplo (Lab)</th>
+            </tr>
+            </thead>
+
+            <tbody id="cmdTableBody">
+              <!-- Se llena desde app.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <p class="small-muted mb-0">
+          Tip: puedes usar el filtro para construir guías por tema (IP, DNS, rutas, puertos, web).
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        <button class="btn btn-primary" id="btnCopiarLista">Copiar lista (texto)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS (necesario para modal). siempre antes de app.js-->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Footer -->
+  <footer class="py-3 bg-white border-top fixed-bottom">
+    <div class="container d-flex flex-column flex-md-row align-items-md-center justify-content-between">
+      <div class="small-muted">© 2026 · Lab. 2 (Universidad Santo Tomás) </div>
+      <div class="small-muted">Última actualización: <span id="fecha"></span></div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

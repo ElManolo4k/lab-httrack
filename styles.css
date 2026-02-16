@@ -1,0 +1,22 @@
+body { padding-bottom: 80px; }
+.codebox { background:#0b1020; color:#e6e6e6; border-radius:12px; padding:14px; overflow:auto; }
+.badge-soft { background: rgba(13,110,253,.12); color:#0d6efd; border: 1px solid rgba(13,110,253,.25); }
+.small-muted { color: #6c757d; font-size: .95rem; }
+.card { border-radius: 16px; }
+
+/* Modal + tabla */
+.modal-body table td { vertical-align: middle; }
+
+.modal-body code {
+  background-color: #0d1117;
+  color: #ff4fa3;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.modal-body .badge { font-weight: 500; }
+
+/* Inputs del filtro */
+#cmdFilter { border-radius: 12px; }
+#cmdCategory { border-radius: 12px; }
